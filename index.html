@@ -1,16 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<button onclick="openTabs()">Open 20 tabs</button>
-</head>
-<body onload="openTabs()">
-    <h1>Attempting to open 20 tabs...</h1>
-    <script>
-        function openTabs() {
-            for (let i = 0; i < 20; i++) {
-                window.open('https://example.com', '_blank');
-            }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open 20 Tabs Safely</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
         }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Open 20 Tabs</h1>
+    <p>Click the button below to attempt opening 20 tabs.</p>
+    <button id="openTabsBtn">Open Tabs</button>
+    <div id="status"></div>
+    
+    <div class="warning">
+        <strong>Note:</strong> Your browser may block multiple pop-ups. 
+        If nothing happens, enable pop-ups for this site in your browser settings:
+        <ul>
+            <li><strong>Chrome/Edge:</strong> Click the lock icon in the address bar → Site settings → Allow pop-ups and redirects.</li>
+            <li><strong>Firefox:</strong> Click the shield icon → Disable protection for this site.</li>
+            <li><strong>Safari:</strong> Safari → Settings → Websites → Pop-up Windows → Allow.</li>
+        </ul>
+    </div>
+
+    <script>
+        document.getElementById('openTabsBtn').addEventListener('click', function() {
+            // Clear previous status
+            document.getElementById('status').innerHTML = '';
+
+            // Attempt to open 20 tabs with a small delay between each
+            let opened = 0;
+            let blocked = 0;
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const newTab = window.open('https://example.com', '_blank');
+                    if (newTab) {
+                        opened++;
+                    } else {
+                        blocked++;
+                    }
+                    // Update status after each attempt
+                    document.getElementById('status').innerHTML = 
+                        `Opened: ${opened} | Blocked: ${blocked}`;
+                }, i * 150); // 150 ms delay to avoid overwhelming the blocker
+            }
+        });
     </script>
 </body>
 </html>
